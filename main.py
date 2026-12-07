@@ -7,7 +7,7 @@ import numpy as np
 from datetime import datetime
 from flask import Flask
 import threading
-app = Flask(_name_)
+app = Flask("bot")
 @app.route("/")
 def home():
     return "Bot GBPUSD en ligne"

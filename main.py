@@ -86,11 +86,15 @@ def analyse():
     else:
         print(f"{now} - Prix {price:.4f} - Tendance {tendance} - Res {resistance:.4f} Sup {support:.4f} - Pas de signal")
 
-if __name__ == "_main_":
-    send_telegram("Bot GBPUSD demarre - Support/Resistance AUTO - Strategie: News + Tendance + Pullback + Support/Resistance + 38 Indicateurs + H1")
+def bot_loop():
+    send_telegram("Bot GBPUSD demarre")
     while True:
         try:
             analyse()
         except Exception as e:
             print(f"Erreur: {e}")
         time.sleep(3600)
+threading.Thread(target=bot_loop, daemon=True).start()
+threading.Thread(target=run_web, daemon=True).start()
+while True:
+    time.sleep(3600)

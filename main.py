@@ -77,7 +77,7 @@ def analyse():
     else:
         print(f"{now} - Prix {price:.4f} - Tendance {tendance} - Res {resistance:.4f} Sup {support:.4f} - Pas de signal")
 
-if _name_ == "_main_":
+if __name__ == "_main_":
     send_telegram("Bot GBPUSD demarre - Support/Resistance AUTO - Strategie: News + Tendance + Pullback + Support/Resistance + 38 Indicateurs + H1")
     while True:
         try:
